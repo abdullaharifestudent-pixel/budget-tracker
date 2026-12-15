@@ -24,11 +24,12 @@ function Main() {
   const [isIncome, setIsIncome] = useState(false)
   const [isExpence, setisExpene] = useState(false)
   const [allarr, setAllarr] = useState(() => readStoredArray('transactionHistory'))
-  const [color , setColor] = useState('#ffffff')
-
+  const [color , setColor] = useState('#16834F')
+  const [active , setActive] = useState(false)
+  
 
   function eventTrigar(e) {
-    if (e.key !== 'Enter' || amount.length === 0 || name.trim().length === 0) return
+    if (e.key !== 'Enter' || amount.length === 0 || name.trim().length === 0) return 
 
     setArr((currentArr) => [
       ...currentArr,
@@ -43,13 +44,18 @@ function Main() {
     setisExpene(false)
     setIsIncome(false)
     setName('')
+    setActive(false)
     setAmount('')
+    setActive(true)
   }
 
   function addTomap() {
     setAllarr([...arr])
+    setActive(false)
   }
-
+  console.log(arr)
+  console.log(allarr)
+console.log("active value is:",active)
   const totali = arr
     .filter((item) => item.isincome)
     .reduce((sum, item) => sum + Number(item.des), 0)
@@ -100,7 +106,9 @@ function zerof(){
     totale,
     deleteTask,
     color,
-    setColor
+    setColor,
+    active,
+    setActive
   }
 
   return (

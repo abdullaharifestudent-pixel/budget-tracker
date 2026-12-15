@@ -333,9 +333,10 @@ color: #65D6A0;
   margin: 4px;
 }
 .deletebtn{
+  margin-top: 5px;
   background: none;
   border: none;
-  color: #D34D43;
+  /* color: #D34D43; */
   cursor: pointer;
 }
 
@@ -491,9 +492,9 @@ color: #65D6A0;
       color: #E2E8F0;
 
       h3{
-        color: #16834F;
+        /* color: #16834F; */
         /* margin-right: 5px; */
-        font-size: 14px;
+        font-size: 1rem;
       }
     }
 

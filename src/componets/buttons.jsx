@@ -4,12 +4,13 @@ import { BudgetContext } from './budgetContext'
 
 
 function buttons(){
-    const { isIncome, setIsIncome, isExpence, setisExpene, arr, addTomap } = useContext(BudgetContext)
+    const { isIncome, setIsIncome, isExpence, setisExpene, arr, addTomap, active, setActive, eventTrigar} = useContext(BudgetContext)
 
 return(
     <>
     <div className="buttons">
-    <button className={isIncome ? "incombtn" : "incom" }
+    <button
+     className={isIncome ? "incombtn" : "incom" }
      onClick={() =>setIsIncome(true) }
      onDoubleClick={()=>setIsIncome(false)}> Income</button>
     <button className={isExpence ? "expencebtn" : "Expense"}
@@ -17,7 +18,7 @@ return(
      onDoubleClick={()=>setisExpene(false)}>Expence</button>
     </div>
     <div className="addd">
-    <button className={arr.length > 0 ? "addactive" : "addbtn" } 
+    <button className={active ? "addactive":"addbtn"} 
     onClick={addTomap}>+add transaction</button>
     </div>
     </>

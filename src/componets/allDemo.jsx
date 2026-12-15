@@ -10,7 +10,7 @@ import { BudgetContext } from './budgetContext'
 function AllShow(){
   const { budget, totali, totale , zerof, color, setColor} = useContext(BudgetContext)
 
-console.log(color)
+// console.log(color)
 return(
     <div className="alldemo" style={{backgroundColor:color}}>
     
@@ -19,9 +19,10 @@ return(
 <h1>{budget}</h1>
 <div className="alltracker">
 
+
   <div className="inp">
-<button className="resetbtn" onClick={zerof}>reset</button>
-<input type='color' value={color} onChange={(e)=>setColor(e.target.value)} className='color-input'></input>
+      <button className="resetbtn" onClick={zerof}>reset</button>
+      <input type='color' value={color} onChange={(e)=>setColor(e.target.value)} className='color-input'></input>
   </div>
   
 <div className="income">
