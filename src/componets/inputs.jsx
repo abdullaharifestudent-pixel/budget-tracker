@@ -1,0 +1,22 @@
+import './all.css'
+import {useContext} from 'react'
+import { BudgetContext } from './budgetContext'
+
+function inputs(){
+const { eventTrigar, setName, name, amount, setAmount } = useContext(BudgetContext)
+
+return(
+    <div className="allin">
+    <h3>Add transaction</h3>
+    <div className="inputs"  amount="income">
+        <input type="text" onKeyDown={eventTrigar} value={name}
+         onChange={(e)=>setName(e.target.value)} placeholder="Description eg:(egg , milk)" className="input"/>
+    <input type="number" onKeyDown={eventTrigar} value={amount}
+     onChange={(e)=>setAmount(e.target.value)} placeholder="Amount ($)" 
+     className="input"/>
+    </div>
+    </div>
+)
+}
+
+export default inputs
