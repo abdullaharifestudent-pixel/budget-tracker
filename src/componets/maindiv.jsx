@@ -68,7 +68,7 @@ console.log("active value is:",active)
 
 
   function deleteTask(id) {
-    setArr((current) => current.filter((item) => item.id !== id))
+    // setArr((current) => current.filter((item) => item.id !== id))
     setAllarr((current) => current.filter((item) => item.id !== id))
   }
     useEffect(() => {
