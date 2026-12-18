@@ -10,7 +10,7 @@ return(
     <div className='ch'>
     <h3 className='res'>Add transaction</h3>
     <div className='chbt'>
-    <button className='inch' onClick={()=>setOpen(true)}>check chart</button>
+    <button className='inch' onClick={()=>setOpen(true)}>chart</button>
     </div>
     </div>
     <div className="inputs"  amount="income">
