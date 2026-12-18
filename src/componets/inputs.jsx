@@ -8,7 +8,7 @@ const { eventTrigar, setName, name, amount, setAmount, open, setOpen} = useConte
 return(
     <div className="allin">
     <div className='ch'>
-    <h3>Add transaction</h3>
+    <h3 className='res'>Add transaction</h3>
     <div className='chbt'>
     <button className='inch' onClick={()=>setOpen(true)}>check chart</button>
     </div>
