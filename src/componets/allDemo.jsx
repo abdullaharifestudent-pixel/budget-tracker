@@ -8,15 +8,16 @@ import { BudgetContext } from './budgetContext'
 
 
 function AllShow(){
-  const { budget, totali, totale , zerof, color, setColor} = useContext(BudgetContext)
+  const { budget, totali, totale , zerof, color, setColor,carr,setCarr,ctotals,
+    cins,cexss} = useContext(BudgetContext)
 
 // console.log(color)
 return(
-    <div className="alldemo" style={{backgroundColor:color}}>
+    <div className="alldemo" >
     
-    <div className="allcontent">
+    <div className="allcontent" carr={carr}>
 <h5 className="h5">Total balance</h5>
-<h1>{budget}</h1>
+<h1>{ctotals}</h1>
 <div className="alltracker">
 
 
@@ -35,7 +36,7 @@ return(
     </svg>
 <h6>Income</h6>
 </div>
-<h2>{totali}</h2>
+<h2>{cins}</h2>
 </div>
 <div className="expence">
 <div className="e">
@@ -47,7 +48,7 @@ return(
     </svg>
 <h6>Expenses</h6>
 </div>
-<h2>{totale}</h2>
+<h2>{cexss}</h2>
 </div>
 </div>
     </div>

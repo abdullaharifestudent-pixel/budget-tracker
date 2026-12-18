@@ -32,8 +32,8 @@
 
 body { 
   font-family: var(--font-main);
-  background: var(--color-background);
-  color: var(--color-text);
+  background: #215f41;
+  /* color: var(--color-income); */
 }
 
 .main{
@@ -219,7 +219,7 @@ color: #65D6A0;
   gap: 4px;
 }
 .incom{
-  width: 55%;
+  width: 30%;
   height: 50%;
   border-radius: 20px;
   border: 0;
@@ -227,15 +227,19 @@ color: #65D6A0;
   color: white;
   font-size: 1rem;
   cursor: pointer;
+  box-shadow: 0px 0px 5px rgba(128, 128, 128, 0.463);
   font-weight: 500;
 }
 .Expense{
-    width: 55%;
+  width: 30%;
   height: 50%;
   cursor: pointer;
   border-radius: 20px;
   border: 0;
   background-color: cadetblue;
+  box-shadow: 0px 0px 5px rgba(128, 128, 128, 0.463);
+  /* box-shadow:12px 12px 18px rgba(40, 40, 40, 0.463); */
+
     color: white;
   font-size: 1rem;
   font-weight: 500;
@@ -523,4 +527,125 @@ color: #65D6A0;
     font-size: 16px;
   }
   }
+  .charts{
+    position: absolute;
+    top: 30%;
+    left: 22%;
+    width: 82vw;
+    border-radius: 20px;
+    height: 43vh;
+    background-color: #74a6b176;
+    backdrop-filter: blur(3px);
+    padding: 6px;
   }
+  .clheader{
+    width: 100%;
+    height: 3vh;
+    /* border: 1px solid red; */
+    display: flex;
+    padding: 2px;
+    justify-content: space-between;
+    align-items: center;
+    color: white;
+    button{
+      width: 3%;
+      height: 100%;
+      border: none;
+      color: white;
+      cursor: pointer;
+      background-color: rgba(189, 183, 107, 0.032);
+    }
+  }
+  .main-charts{
+    width: 100%;
+    height: 86%;
+    display: flex;
+    justify-content: start;
+    align-items: center;
+  }
+
+.chartt{
+  width: 100%;
+  height: 90%;
+  /* position: absolute; */
+  /* top:70%; */
+}
+  }
+
+
+  .ch{
+    width: 100%;
+    height: 17%;
+    display: flex;
+    justify-content:space-between;
+    align-items: center;
+  }
+  .chbt{
+    width:30%;
+    height: 100%;
+    display: flex;
+    gap: 4px;
+  }
+  .inch{
+    width: 95%;
+    height: 100%;
+    background-color: #216574;
+    color: white;
+    font-style: italic;
+    border: 0;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: all 0.6s;
+  }
+  .inch:hover{
+    transform: scale(1.1);
+  }
+
+
+  .charts{
+    position: absolute;
+    top: 30%;
+    left: 22%;
+    width: 42vw;
+    border-radius: 20px;
+    height: 43vh;
+    background-color: #74a6b176;
+    backdrop-filter: blur(3px);
+    padding: 6px;
+    border-top: 1px solid rgba(255, 255, 255, 0.575);
+    border-right: 1px solid rgba(255, 255, 255, 0.575);
+    /* border-radius: 20px; */
+  }
+  .clheader{
+    width: 100%;
+    height: 3vh;
+    /* border: 1px solid red; */
+    display: flex;
+    padding: 2px;
+    justify-content: space-between;
+    align-items: center;
+    color: white;
+    button{
+      width: 3%;
+      height: 100%;
+      border: none;
+      color: white;
+      cursor: pointer;
+      background-color: rgba(189, 183, 107, 0.032);
+    }
+  }
+  .main-charts{
+    width: 100%;
+    height: 86%;
+    /* border: 1px solid red; */
+    display: flex;
+    justify-content: start;
+    align-items: center;
+  }
+
+.chartt{
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  top:50%;
+}

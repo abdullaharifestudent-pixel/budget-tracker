@@ -12,7 +12,11 @@
   "dependencies": {
     "@tailwindcss/cli": "^4.3.3",
     "@tailwindcss/vite": "^4.3.3",
+    "chart.js": "^4.6.3",
+    "devextreme": "^26.2.3",
+    "devextreme-react": "^26.2.3",
     "react": "^19.2.8",
+    "react-chartjs-2": "^6.0.1",
     "react-dom": "^19.2.8",
     "react-icons": "^5.7.0",
     "tailwindcss": "^4.3.3"

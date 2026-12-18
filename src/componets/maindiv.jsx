@@ -6,6 +6,8 @@ import Buttons from './buttons'
 import Transactions from './transaction'
 import { BudgetContext } from './budgetContext'
 import { useState , useEffect} from 'react'
+import Charts from './charts'
+
 
 function readStoredArray(key) {
   try {
@@ -24,9 +26,18 @@ function Main() {
   const [isIncome, setIsIncome] = useState(false)
   const [isExpence, setisExpene] = useState(false)
   const [allarr, setAllarr] = useState(() => readStoredArray('transactionHistory'))
-  const [color , setColor] = useState('#16834F')
+  const [color , setColor] = useState('#172D32')
   const [active , setActive] = useState(false)
-  
+  const [carr, setCarr] = useState(() => {
+    try {
+      const savedCarr = localStorage.getItem('saveAmount');
+      return savedCarr ? JSON.parse(savedCarr) : []; 
+    } catch (error) {
+      console.error('Error parsing saveAmount from localStorage:', error);
+      return []; 
+    }
+  });
+  const [open , setOpen] = useState(false)
 
   function eventTrigar(e) {
     if (e.key !== 'Enter' || amount.length === 0 || name.trim().length === 0) return 
@@ -53,9 +64,7 @@ function Main() {
     setAllarr([...arr])
     setActive(false)
   }
-  console.log(arr)
-  console.log(allarr)
-console.log("active value is:",active)
+  
   const totali = arr
     .filter((item) => item.isincome)
     .reduce((sum, item) => sum + Number(item.des), 0)
@@ -63,11 +72,32 @@ console.log("active value is:",active)
     .filter((item) => item.isexpenece)
     .reduce((sum, item) => sum + Number(item.des), 0)
   const total = totali - totale
-  console.log("totale is :",totale)
-  console.log("totali is :",totali)
+
+
+
+  useEffect(() => {
+    localStorage.setItem('saveAmount', JSON.stringify(carr)); // Save carr as a JSON string
+  }, [carr]);
+  function amountFunction(){
+    setCarr([...carr , {ctotal:total , cin:totali , cexs:totale}])
+  }
+  
+  const ctotals = Array.isArray(carr)
+  ? carr.reduce((sum, item) => sum + Number(item.ctotal || 0), 0)
+  : 0;
+
+const cins = Array.isArray(carr)
+  ? carr.reduce((sum, item) => sum + Number(item.cin || 0), 0)
+  : 0;
+
+const cexss = Array.isArray(carr)
+  ? carr.reduce((sum, item) => sum + Number(item.cexs || 0), 0)
+  : 0;
+
 
 
   function deleteTask(id) {
+    setArr((current) => current.filter((item) => item.id !== id))
     setAllarr((current) => current.filter((item) => item.id !== id))
   }
     useEffect(() => {
@@ -81,6 +111,7 @@ console.log("active value is:",active)
   }, [allarr])
 
 function zerof(){
+      setCarr([])
        setArr([])
     //    setAllarr([])
 }
@@ -107,17 +138,27 @@ function zerof(){
     color,
     setColor,
     active,
-    setActive
+    setActive,
+    carr,
+    setCarr,
+    amountFunction,
+    ctotals,
+    cins,
+    cexss,
+    open,
+    setOpen
   }
 
+  console.log(carr)
   return (
     <BudgetContext.Provider value={contextValue}>
-      <div className="main">
+      <div className="main" style={{backgroundColor:color}}>
         <Header />
         <AllDemo />
         <Inputs />
         <Buttons />
         <Transactions />
+        <Charts/>
       </div>
     </BudgetContext.Provider>
   )

@@ -1,0 +1,102 @@
+import {
+    Chart as ChartJS,
+    CategoryScale,
+    LinearScale,
+    BarElement,
+    Tooltip,
+    Legend,
+  } from 'chart.js';
+  import { Bar } from 'react-chartjs-2';
+  import { useContext } from 'react';
+  import { BudgetContext } from './budgetContext';
+  import './all.css'
+  // Register the scales and bar element required for bar charts
+  ChartJS.register(CategoryScale, LinearScale, BarElement, Tooltip, Legend);
+  
+  function BudgetChart() {
+    const { open, setOpen, cins, cexss } = useContext(BudgetContext);
+  
+    const total = cins + cexss;
+    const incomePercent = total > 0 ? Math.round((cins / total) * 100) : 0;
+    const expensePercent = total > 0 ? Math.round((cexss / total) * 100) : 0;
+  
+    const data = {
+      labels: ['Income', 'Expense',],
+      datasets: [
+        {
+          label: 'Percentage (%)',
+          data: [incomePercent, expensePercent],
+          backgroundColor: ['#22c55e', '#ef4444'],
+          barThickness: 50,
+        },
+      ],
+    };
+  
+    const options = {
+        indexAxis: 'x',
+        responsive: true,
+        scales: {
+          y: {
+            min: 0,
+            max: 100,
+            ticks: {
+              stepSize: 20,
+              color: '#ffffff', // Left axis percentages (0%, 20%, etc.)
+              callback: (value) => `${value}%`,
+            },
+            grid: {
+              color: 'rgba(255, 255, 255, 0.15)',
+            },
+            border: {
+              color: '#ffffff', // Left vertical axis line
+            },
+          },
+          x: {
+            ticks: {
+              color: '#ffffff', // Bottom "Income" and "Expense" labels
+              font: {
+                size: 14,
+                weight: 'bold',
+              },
+            },
+            grid: {
+              display: false,
+            },
+            border: {
+              color: '#ffffff', // Bottom horizontal axis line
+            },
+          },
+        },
+        plugins: {
+          legend: {
+            display: false,
+            labels: {
+              color: '#ffffff', // Top legend text if you set display: true
+            },
+          },
+          tooltip: {
+            callbacks: {
+              label: (context) => `${context.raw}%`,
+            },
+          },
+        },
+      };
+    
+  
+    return (
+      <div className="charts" style={{ display: open ? 'block' : 'none' }}>
+        <header className="clheader">
+          <h3>charts</h3>
+          <button onClick={() => setOpen(false)}>x</button>
+        </header>
+        <div className="main-charts">
+          <div style={{ width: '100%', maxWidth: '400px', margin: '0 auto' }} >
+            <Bar data={data} options={options} className='chartt'/>
+          </div>
+        </div>
+      </div>
+    );
+  }
+  
+  export default BudgetChart;
+  

@@ -4,7 +4,8 @@ import { BudgetContext } from './budgetContext'
 
 
 function buttons(){
-    const { isIncome, setIsIncome, isExpence, setisExpene, arr, addTomap, active, setActive, eventTrigar} = useContext(BudgetContext)
+    const { isIncome, setIsIncome, isExpence, setisExpene, arr, addTomap,
+         active, setActive, eventTrigar, carr, setCarr , amountFunction} = useContext(BudgetContext)
 
 return(
     <>
@@ -19,7 +20,7 @@ return(
     </div>
     <div className="addd">
     <button className={active ? "addactive":"addbtn"} 
-    onClick={addTomap}>+add transaction</button>
+    onClick={() => { addTomap(); amountFunction(); }}>+add transaction</button>
     </div>
     </>
 )
