@@ -6,7 +6,7 @@ import { FaTrash } from 'react-icons/fa'
 
 function transaction(){
 
-const { allarr, deleteTask } = useContext(BudgetContext)
+const { allarr, deleteTask, } = useContext(BudgetContext)
 
 return(
     <div className="transaction">

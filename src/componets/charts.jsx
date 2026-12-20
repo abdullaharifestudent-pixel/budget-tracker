@@ -14,12 +14,14 @@ import {
   ChartJS.register(CategoryScale, LinearScale, BarElement, Tooltip, Legend);
   
   function BudgetChart() {
-    const { open, setOpen, cins, cexss } = useContext(BudgetContext);
+    const { open, setOpen, cins, cexss,totali,totale,total } = useContext(BudgetContext);
   
-    const total = cins + cexss;
-    const incomePercent = total > 0 ? Math.round((cins / total) * 100) : 0;
-    const expensePercent = total > 0 ? Math.round((cexss / total) * 100) : 0;
+    const totall = totali + totale;
+    // console.log(totall)
+    const incomePercent = totall > 0 ? Math.round((totali /58) * 100) : 0;
+    const expensePercent = totall > 0 ? Math.round((totale / 58) * 100) : 0;
   
+    // console.log(incomePercent,expensePercent)
     const data = {
       labels: ['Income', 'Expense',],
       datasets: [
@@ -90,7 +92,7 @@ import {
           <button onClick={() => setOpen(false)}>x</button>
         </header>
         <div className="main-charts">
-          <div style={{ width: '100%', maxWidth: '300px', margin: '0 auto' }} >
+          <div style={{ width: '100%', maxWidth: '400px', margin: '0 auto' }} >
             <Bar data={data} options={options} className='chartt'/>
           </div>
         </div>

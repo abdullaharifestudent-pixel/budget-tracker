@@ -79,22 +79,14 @@ function Main() {
     localStorage.setItem('saveAmount', JSON.stringify(carr)); // Save carr as a JSON string
   }, [carr]);
   function amountFunction(){
-    setCarr([...carr , {ctotal:total , cin:totali , cexs:totale}])
+    setCarr([{cin:totali ? totali: 0,
+            cexs:totale ? totale : 0,
+           ctotal:total ? total : 0}
+    ])
   }
-  
-  const ctotals = Array.isArray(carr)
-  ? carr.reduce((sum, item) => sum + Number(item.ctotal || 0), 0)
-  : 0;
+   console.log("cin is",carr.cin)
 
-const cins = Array.isArray(carr)
-  ? carr.reduce((sum, item) => sum + Number(item.cin || 0), 0)
-  : 0;
-
-const cexss = Array.isArray(carr)
-  ? carr.reduce((sum, item) => sum + Number(item.cexs || 0), 0)
-  : 0;
-
-
+let zero = 0
 
   function deleteTask(id) {
     setArr((current) => current.filter((item) => item.id !== id))
@@ -140,11 +132,9 @@ function zerof(){
     active,
     setActive,
     carr,
+    zero,
     setCarr,
     amountFunction,
-    ctotals,
-    cins,
-    cexss,
     open,
     setOpen
   }
