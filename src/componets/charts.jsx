@@ -10,20 +10,49 @@ import {
   import { useContext } from 'react';
   import { BudgetContext } from './budgetContext';
   import './all.css'
-  // Register the scales and bar element required for bar charts
+  
   ChartJS.register(CategoryScale, LinearScale, BarElement, Tooltip, Legend);
+  
+  // Custom plugin to draw straight lines from each bar's top to the Y-axis
+  const barGuideLines = {
+    id: 'barGuideLines',
+    afterDatasetsDraw(chart) {
+      const { ctx, scales } = chart;
+      const yAxisLeft = scales.x.left; // X position of the vertical Y-axis line
+      const meta = chart.getDatasetMeta(0);
+      const colors = ['#22c55e', '#ef4444'];
+  
+      meta.data.forEach((bar, index) => {
+        const value = chart.data.datasets[0].data[index];
+        if (!value || value <= 0) return;
+  
+        const barTopY = bar.y;
+        const barLeftX = bar.x - bar.width / 2;
+  
+        ctx.save();
+        ctx.beginPath();
+        ctx.strokeStyle = colors[index];
+        ctx.lineWidth = 2;
+        // Uncomment the next line if you want a dashed line instead of solid:
+        ctx.setLineDash([5, 4]);
+        ctx.moveTo(yAxisLeft, barTopY); // Start at the Y-axis
+        ctx.lineTo(barLeftX, barTopY);  // Draw straight to the left edge of the bar
+        ctx.stroke();
+        ctx.restore();
+      });
+    },
+  };
   
   function BudgetChart() {
     const { open, setOpen, cins, cexss,totali,totale,total } = useContext(BudgetContext);
   
     const totall = totali + totale;
     // console.log(totall)
-    const incomePercent = totall > 0 ? Math.round((totali /58) * 100) : 0;
-    const expensePercent = totall > 0 ? Math.round((totale / 58) * 100) : 0;
+    const incomePercent = totall > 0 ? Math.round((totali /totall) * 100) : 0;
+    const expensePercent = totall > 0 ? Math.round((totale / totall) * 100) : 0;
   
-    // console.log(incomePercent,expensePercent)
     const data = {
-      labels: ['Income', 'Expense',],
+      labels: ['Income', 'Expense'],
       datasets: [
         {
           label: 'Percentage (%)',
@@ -35,55 +64,47 @@ import {
     };
   
     const options = {
-        indexAxis: 'x',
-        responsive: true,
-        scales: {
-          y: {
-            min: 0,
-            max: 80,
-            ticks: {
-              stepSize: 15,
-              color: '#ffffff', // Left axis percentages (0%, 20%, etc.)
-              callback: (value) => `${value}%`,
-            },
-            grid: {
-              color: 'rgba(255, 255, 255, 0.15)',
-            },
-            border: {
-              color: '#ffffff', // Left vertical axis line
-            },
+      indexAxis: 'x',
+      responsive: true,
+      maintainAspectRatio: false,
+      scales: {
+        y: {
+          min: 0,
+          max: 100,
+          ticks: {
+            stepSize: 20,
+            color: '#ffffff',
+            callback: (value) => `${value}%`,
           },
-          x: {
-            ticks: {
-              color: '#ffffff', // Bottom "Income" and "Expense" labels
-              font: {
-                size: 8,
-                // weight: 'bold',
-              },
-            },
-            grid: {
-              display: false,
-            },
-            border: {
-              color: '#ffffff', // Bottom horizontal axis line
-            },
+          grid: {
+            display: false, // Hides default gray grid lines so your custom lines stand out
+          },
+          border: {
+            color: '#ffffff',
           },
         },
-        plugins: {
-          legend: {
+        x: {
+          ticks: {
+            color: '#ffffff',
+            font: { size: 13, weight: 'bold' },
+          },
+          grid: {
             display: false,
-            labels: {
-              color: '#ffffff', // Top legend text if you set display: true
-            },
           },
-          tooltip: {
-            callbacks: {
-              label: (context) => `${context.raw}%`,
-            },
+          border: {
+            color: '#ffffff',
           },
         },
-      };
-    
+      },
+      plugins: {
+        legend: { display: false },
+        tooltip: {
+          callbacks: {
+            label: (context) => `${context.raw}%`,
+          },
+        },
+      },
+    };
   
     return (
       <div className="charts" style={{ display: open ? 'block' : 'none' }}>
@@ -92,8 +113,8 @@ import {
           <button onClick={() => setOpen(false)}>x</button>
         </header>
         <div className="main-charts">
-          <div style={{ width: '100%', maxWidth: '400px', margin: '0 auto' }} >
-            <Bar data={data} options={options} className='chartt'/>
+          <div style={{ width: '100%', height: '220px', maxWidth: '400px', margin: '0 auto' }}>
+            <Bar data={data} options={options} plugins={[barGuideLines]} />
           </div>
         </div>
       </div>
