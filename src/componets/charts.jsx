@@ -38,9 +38,9 @@ import {
         scales: {
           y: {
             min: 0,
-            max: 100,
+            max: 80,
             ticks: {
-              stepSize: 20,
+              stepSize: 15,
               color: '#ffffff', // Left axis percentages (0%, 20%, etc.)
               callback: (value) => `${value}%`,
             },
@@ -55,8 +55,8 @@ import {
             ticks: {
               color: '#ffffff', // Bottom "Income" and "Expense" labels
               font: {
-                size: 14,
-                weight: 'bold',
+                size: 8,
+                // weight: 'bold',
               },
             },
             grid: {
@@ -90,7 +90,7 @@ import {
           <button onClick={() => setOpen(false)}>x</button>
         </header>
         <div className="main-charts">
-          <div style={{ width: '100%', maxWidth: '400px', margin: '0 auto' }} >
+          <div style={{ width: '100%', maxWidth: '300px', margin: '0 auto' }} >
             <Bar data={data} options={options} className='chartt'/>
           </div>
         </div>

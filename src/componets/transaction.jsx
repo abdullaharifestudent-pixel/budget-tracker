@@ -23,7 +23,9 @@ return(
         <div key={value.id}>
         <div className={value.isincome ? "active-expence" : "active-income"}>
     <div className="name" >
-    <h4>{value.name}</h4>
+        <div className="name-div">
+    <h4>{value.name}</h4> 
+            </div>
     <h5></h5>
     </div>
     <div className="amount">

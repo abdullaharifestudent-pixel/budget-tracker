@@ -527,77 +527,178 @@ color: #65D6A0;
     font-size: 16px;
   }
   }
-  .charts{
-    position: absolute;
-    top: 30%;
-    left: 22%;
-    width: 82vw;
-    border-radius: 20px;
-    height: 43vh;
-    background-color: #74a6b176;
-    backdrop-filter: blur(3px);
-    padding: 6px;
+
   }
-  .clheader{
+
+  .charts {
+    position: fixed;
+    top: 50%;
+    left: 70%;
+    transform: translate(-50%, -50%);
+    width: 60%;
+    max-width: 650px;
+    min-width: 280px;
+    min-height: 43vh;
+    border-radius: 20px;
+    background-color: #65D6A0;
+    backdrop-filter: blur(3px);
+    padding: 12px;
+    box-sizing: border-box;
+    z-index: 100;
+  }
+  
+  .clheader {
     width: 100%;
-    height: 3vh;
-    /* border: 1px solid red; */
+    min-height: 32px;
     display: flex;
-    padding: 2px;
+    padding: 2px 6px;
     justify-content: space-between;
     align-items: center;
     color: white;
-    button{
-      width: 3%;
-      height: 100%;
-      border: none;
-      color: white;
-      cursor: pointer;
-      background-color: rgba(189, 183, 107, 0.032);
-    }
+    box-sizing: border-box;
   }
-  .main-charts{
-    width: 100%;
-    height: 86%;
+  
+  .clheader button {
+    width: 28px;
+    height: 28px;
+    border: none;
+    border-radius: 6px;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    background-color: rgba(0, 0, 0, 0.15);
     display: flex;
-    justify-content: start;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  .main-charts {
+    width: 100%;
+    height: calc(100% - 40px);
+    display: flex;
+    justify-content: center;
     align-items: center;
   }
-
-.chartt{
-  width: 100%;
-  height: 90%;
-  /* position: absolute; */
-  /* top:70%; */
-}
-.res{
-  font-size: 14px;
-}
-.inch{
-  width: 95%;
-  height: 100%;
-  background-color: #216574;
-  color: white;
-  font-style: italic;
-  border: 0;
-  border-radius: 20px;
-  cursor: pointer;
-  transition: all 0.6s;
-}
-.ch{
-  width: 100%;
-  height: 17%;
-  display: flex;
-  justify-content:space-between;
-  align-items: center;
-}
-.chbt{
-  width:40%;
-  height: 100%;
-  display: flex;
-  gap: 4px;
-}
+  
+  .chartt {
+    width: 100%;
+    height: 100%;
   }
+  
+  .res {
+    font-size: 14px;
+  }
+  
+  .inch {
+    width: 95%;
+    height: 100%;
+    min-height: 34px;
+    background-color: #216574;
+    color: white;
+    font-style: italic;
+    border: 0;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: all 0.6s;
+    padding: 6px 12px;
+  }
+  
+  .ch {
+    width: 100%;
+    min-height: 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+  
+  .chbt {
+    width: 40%;
+    height: 100%;
+    display: flex;
+    gap: 4px;
+  }
+  
+  .name-div{
+    overflow: hidden;
+    overflow-x: auto;
+    width: 60%;
+    height: 60%;
+  }
+
+  @media(max-width:420px){
+    .charts {
+      margin-left: 28%;
+      width: 94%; /* 282px on a 300px screen — fits cleanly with small side margins */
+      height: auto;
+      min-height: 300px;
+      padding: 10px;
+    }
+  }
+  @media(max-width:590px){
+    .charts {
+      margin-left: 28%;
+      width: 94%; /* 282px on a 300px screen — fits cleanly with small side margins */
+      height: auto;
+      min-height: 300px;
+      padding: 10px;
+    }
+  }
+  @media(max-width:790px){
+    .charts {
+      margin-left: 28%;
+      width: 94%; /* 282px on a 300px screen — fits cleanly with small side margins */
+      height: auto;
+      min-height: 300px;
+      padding: 10px;
+    }
+  }
+  @media(max-width:810px){
+    .charts {
+      margin-left: 28%;
+      width: 94%; /* 282px on a 300px screen — fits cleanly with small side margins */
+      height: auto;
+      min-height: 300px;
+      padding: 10px;
+    }
+  }
+  /* Mobile & 300px screen adjustments */
+  @media (max-width: 300px) {
+    .charts {
+      margin-left: 28%;
+      width: 94%; /* 282px on a 300px screen — fits cleanly with small side margins */
+      height: auto;
+      min-height: 300px;
+      padding: 10px;
+    }
+  
+    .main-charts {
+      flex-direction: column;
+      justify-content: center;
+    }
+  
+    .ch {
+      flex-direction: column;
+      height: auto;
+      align-items: stretch;
+    }
+  
+    .chbt {
+      width: 100%;
+      /* justify-content: space-between; */
+    }
+  
+    .inch {
+      height: 40%;
+      width: 80%;
+      font-size: 6px;
+    }
+  
+    .res {
+      font-size: 12px;
+    }
+  }
+  
 
 
   .ch{
@@ -660,7 +761,7 @@ color: #65D6A0;
       cursor: pointer;
       background-color: rgba(189, 183, 107, 0.032);
     }
-  }
+}
   .main-charts{
     width: 100%;
     height: 86%;
